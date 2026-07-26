@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraasa School - Parent Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            transition: max-width 0.3s ease;
+        }
+
+        .container.gallery-expanded {
+            max-width: 1200px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .school-header h1 {
+            font-size: 22px;
+            color: #1e3c72;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .school-header h2 {
+            font-size: 15px;
+            color: #d97706;
+            font-weight: 700;
+            margin-top: 5px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .dashboard, .student-info-page, .gallery-upload-page, .gallery-view-page, .event-page {
+            display: none;
+            text-align: left;
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 12px;
+        }
+
+        .dashboard-header h3 {
+            color: #1e3c72;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .dashboard-header p {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .logout-top-btn, .back-to-dashboard-btn, .goToUpload-btn, .bulk-delete-btn {
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-to-dashboard-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .goToUpload-btn {
+            background: #dbeafe;
+            color: #1e40af;
+            margin-right: 5px;
+        }
+
+        .bulk-delete-btn {
+            background: #ef4444;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .bulk-delete-btn:hover {
+            background: #dc2626;
+        }
+
+        .logout-top-btn:hover {
+            background: #fecaca;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            width: 100%;
+            background: #f8fafc;
+            color: #1e293b;
+            border: 1.5px solid #e2e8f0;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .menu-btn span {
+            font-size: 18px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 12px;
+            gap: 4px;
+        }
+
+        @media(min-width: 480px) {
+            .info-row {
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+
+        .info-row label {
+            width: 100%;
+            font-size: 12px;
+            color: #4b5563;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        @media(min-width: 480px) {
+            .info-row label {
+                width: 130px;
+                flex-shrink: 0;
+            }
+        }
+
+        .info-row input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #1f2937;
+            outline: none;
+        }
+
+        .gallery-container {
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 5px;
+            display: grid;
+            grid-template-columns: repeat(12, minmax(80px, 1fr));
+            gap: 8px;
+        }
+
+        .events-list-container {
+            margin-top: 15px;
+            max-height: 350px;
+            overflow-y: auto;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 10px;
+        }
+
+        .event-item-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .event-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .event-title-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-item-card h4 {
+            color: #1e3c72;
+            font-size: 15px;
+        }
+
+        .event-item-card span {
+            font-size: 11px;
+            color: #d97706;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .event-item-card p {
+            font-size: 13px;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 1300px) {
+            .gallery-container {
+                grid-template-columns: repeat(6, minmax(80px, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .gallery-container {
+                grid-template-columns: repeat(3, minmax(80px, 1fr));
+            }
+        }
+        
+        .gallery-item {
+            background: #fff;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px;
+            position: relative;
+        }
+
+        .gallery-checkbox {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            z-index: 5;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .gallery-item-header {
+            width: 100%;
+            padding-left: 18px;
+            padding-bottom: 2px;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+
+        .gallery-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .gallery-title-text {
+            font-size: 10px;
+            font-weight: bold;
+            color: #1e3c72;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 40px;
+        }
+
+        .gallery-date-text {
+            font-size: 8px;
+            color: #6b7280;
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 75px;       
+            height: 75px;      
+            object-fit: cover;  
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+            margin: 2px 0;
+        }
+
+        .gallery-item-footer {
+            width: 100%;
+            padding-top: 2px;
+            border-top: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .small-btn {
+            padding: 2px 6px;
+            font-size: 9px;
+            font-weight: bold;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .small-download-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .small-download-btn:hover {
+            background: #059669;
+        }
+
+        .no-photos-msg {
+            grid-column: span 12;
+            text-align: center;
+            padding: 30px 10px;
+            color: #6b7280;
+            font-size: 14px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px dashed #d1d5db;
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+        }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContainer" class="container">
+        <!-- 1. LOGIN SECTION -->
+        <div id="loginCard" class="card">
+            <div class="school-header">
+                <h1>SURAASA SCHOOL</h1>
+                <h2>IIT CAMPUS VEMULAWADA</h2>
+                <div class="badge">PARENT LOGIN PORTAL</div>
+            </div>
+
+            <form id="loginForm" autocomplete="off" onsubmit="return false;">
+                <input type="text" style="display:none" name="fakeusernameremembered">
+                <input type="password" style="display:none" name="fakepasswordremembered">
+
+                <div class="form-group">
+                    <label>User Name</label>
+                    <input type="text" id="userName" placeholder="Enter username" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="text" id="mobileNumber" placeholder="Enter registered mobile no" autocomplete="new-password" required>
+                </div>
+
+                <div id="errorMsg" class="error-msg">Invalid User Name, Password, or Mobile Number! Please check.</div>
+
+                <button type="button" id="loginBtn" class="btn" onclick="executeLogin()">Login</button>
+            </form>
+
+            <div class="footer-text">
+                <p>For login details contact school</p>
+            </div>
+        </div>
+
+        <!-- 2. DASHBOARD SECTION -->
+        <div id="dashboardCard" class="card dashboard">
+            <div class="dashboard-top">
+                <div class="dashboard-header">
+                    <h3>Welcome!</h3>
+                    <p>Suraasa School</p>
+                </div>
+                <button class="logout-top-btn" onclick="handleLogout()">Logout</button>
+            </div>
+
+            <div class="menu-list">
+                <button class="menu-btn" onclick="handleMenuClick('Student Info')">
+                    STUDENT INFO <span>👤</span>
+                </button>
+                <button class="menu-btn" onclick="handleMenuClick('Gallery')">
+                    GALLERY <span>🖼️</span>
+                </button>
+                <button class="menu-btn" onclick="handleMenuClick('Event')">
+                    EVENT <span>📅</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. STUDENT INFO SECTION -->
+        <div id="studentInfoCard" class="card student-info-page">
+            <div class="dashboard-top">
+                <div class="dashboard-header">
+                    <h3>STUDENT INFO</h3>
+                    <p>Fee & Details Record</p>
+                </div>
+                <button class="back-to-dashboard-btn" onclick="goToDashboard()">Back</button>
+            </div>
+
+            <div class="info-row">
+                <label>SNO</label>
+                <input type="text" id="inputSno" readonly>
+            </div>
+            <div class="info-row">
+                <label>NAME</label>
+                <input type="text" id="inputName" readonly>
+            </div>
+            <div class="info-row">
+                <label>FATHER NAME</label>
+                <input type="text" id="inputFather" readonly>
+            </div>
+            <div class="info-row">
+                <label>MOBILE NO</label>
+                <input type="text" id="inputMobile" readonly>
+            </div>
+            <div class="info-row">
+                <label>CLASS</label>
+                <input type="text" id="inputClass" readonly>
+            </div>
+            <div class="info-row">
+                <label>DECIDED FEE</label>
+                <input type="number" id="inputDecided" readonly>
+            </div>
+            <div class="info-row">
+                <label>PAID</label>
+                <input type="number" id="inputPaid" readonly>
+            </div>
+            <div class="info-row">
+                <label>DUE</label>
+                <input type="text" id="inputDue" readonly style="color: #dc2626; font-weight: bold; background-color: #f9fafb;">
+            </div>
+        </div>
+
+        <!-- 4A. GALLERY UPLOAD SECTION (For Admin Only) -->
+        <div id="galleryUploadCard" class="card gallery-upload-page">
+            <div class="dashboard-top">
+                <div class="dashboard-header">
+                    <h3>GALLERY UPLOAD</h3>
+                    <p>Admin Access Only</p>
+                </div>
+                <div>
+                    <button class="goToUpload-btn" onclick="openGalleryViewFromUpload()">View Gallery</button>
+                    <button class="back-to-dashboard-btn" onclick="goToDashboard()">Back</button>
+                </div>
+            </div>
+
+            <form id="galleryForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Title Name</label>
+                    <input type="text" id="galleryTitle" placeholder="Enter media title name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Photos & Videos (Multiple)</label>
+                    <input type="file" id="galleryFiles" accept="image/*,video/*" multiple required style="padding: 9px;">
+                </div>
+
+                <button type="button" id="gallerySubmitBtn" class="btn" onclick="handleGalleryUpload()">Submit</button>
+            </form>
+        </div>
+
+        <!-- 4B. GALLERY VIEW SECTION (For All Users) -->
+        <div id="galleryViewCard" class="card gallery-view-page">
+            <div class="dashboard-top">
+                <div class="dashboard-header">
+                    <h3>SCHOOL GALLERY</h3>
+                    <p>Photos & Videos</p>
+                </div>
+                <div>
+                    <button id="adminUploadNavBtn" class="goToUpload-btn" style="display:none;" onclick="openGalleryUploadPage()">+ Add More</button>
+                    <button class="back-to-dashboard-btn" onclick="goToDashboard()">Back</button>
+                </div>
+            </div>
+
+            <button id="bulkDeleteGalleryBtn" class="bulk-delete-btn" onclick="deleteSelectedGalleryItems()">Delete Selected Items</button>
+
+            <div id="galleryContainer" class="gallery-container">
+                <!-- Media dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- 5. EVENT SECTION -->
+        <div id="eventCard" class="card event-page">
+            <div class="dashboard-top">
+                <div class="dashboard-header">
+                    <h3>SCHOOL EVENTS</h3>
+                    <p>School Notifications & Events</p>
+                </div>
+                <button class="back-to-dashboard-btn" onclick="goToDashboard()">Back</button>
+            </div>
+
+            <!-- Admin Form to Add Event -->
+            <form id="eventForm" style="display:none;" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" id="eventName" placeholder="Enter event name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date (dd/mm/yyyy)</label>
+                    <input type="text" id="eventDate" placeholder="e.g. 25/08/2026" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Description</label>
+                    <textarea id="eventDescription" maxlength="5000" placeholder="Enter event description..." required></textarea>
+                </div>
+
+                <button type="button" id="eventSubmitBtn" class="btn" onclick="handleEventSubmit()">SEND EVENT</button>
+            </form>
+
+            <!-- Events Display Section for All Users -->
+            <div style="margin-top: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 style="color: #1e3c72; font-size: 15px;">Upcoming / Past Events</h4>
+                    <button id="bulkDeleteEventBtn" class="bulk-delete-btn" style="margin-bottom:0;" onclick="deleteSelectedEventsItems()">Delete Selected Events</button>
+                </div>
+                <div id="eventsListContainer" class="events-list-container">
+                    <!-- Dynamic Events List -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbynhSzxGjhejnpud8May7LAYRVRAsoWVegJsPtwcxhUj4DzwEIpg0bEm1U3-p3KBHpE/exec";
+        const AUTHORIZED_MOBILE = "8897909661";
+        let currentLoggedInMobile = "";
+
+        const EXCEL_USERS = [
+            {
+                "USER NAME": "jpr1986", "PASSWORD": "112233", "MOBILE NO": "8897909661",
+                "SNO": "100", "NAME": "RAVI", "FATHER NAME": "ARMU", "CLASS": "9th",
+                "DECIDED FEE": 16000, "PAID": 8000, "DUE": 8000
+            },
+            {
+                "USER NAME": "shr1992", "PASSWORD": "223344", "MOBILE NO": "8897909664",
+                "SNO": "106", "NAME": "SRAVAN", "FATHER NAME": "RAJU", "CLASS": "6th",
+                "DECIDED FEE": 20000, "PAID": 12000, "DUE": 8000
+            },
+            {
+                "USER NAME": "non1981", "PASSWORD": "445566", "MOBILE NO": "9618319041",
+                "SNO": "108", "NAME": "shravani", "FATHER NAME": "THIRUMalachary", "CLASS": "8th",
+                "DECIDED FEE": 25000, "PAID": 14000, "DUE": 11000
+            }
+        ];
+
+        async function executeLogin() {
+            const usernameInput = document.getElementById('userName').value.trim();
+            const passwordInput = document.getElementById('password').value.trim();
+            const mobileInput = document.getElementById('mobileNumber').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if(!usernameInput || !passwordInput || !mobileInput) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            loginBtn.innerText = "Checking...";
+            loginBtn.classList.add('loading');
+            errorMsg.style.display = 'none';
+
+            let matchedUser = EXCEL_USERS.find(user => 
+                user["USER NAME"] === usernameInput && 
+                user["PASSWORD"] === passwordInput && 
+                user["MOBILE NO"] === mobileInput
+            );
+
+            if (matchedUser) {
+                currentLoggedInMobile = matchedUser["MOBILE NO"];
+                setUserDataToUI(matchedUser);
+            } else {
+                try {
+                    let response = await fetch(`${WEB_APP_URL}?mobile=${mobileInput}`);
+                    let data = await response.json();
+
+                    if (data && (data.Name || data.NAME || data.name)) {
+                        currentLoggedInMobile = mobileInput; 
+                        setUserDataToUI(data);
+                    } else {
+                        errorMsg.style.display = 'block';
+                    }
+                } catch (err) {
+                    errorMsg.style.display = 'block';
+                }
+            }
+
+            loginBtn.innerText = "Login";
+            loginBtn.classList.remove('loading');
+        }
+
+        function setUserDataToUI(data) {
+            document.getElementById('inputSno').value = data.Sno || data.SNO || data.sno || '';
+            document.getElementById('inputName').value = data.Name || data.NAME || data.name || '';
+            document.getElementById('inputFather').value = data['Father Name'] || data.FatherName || data.Father || data.father || data['FATHER NAME'] || '';
+            document.getElementById('inputMobile').value = data['Mobile No'] || data.Mobile || data.mobile || data['MOBILE NO'] || currentLoggedInMobile;
+            document.getElementById('inputClass').value = data.Class || data.CLASS || data.class || '';
+            
+            let decided = parseFloat(data['Decided Fee'] || data.DecidedFee || data.Decided || data.decided || data['DECIDED FEE']) || 0;
+            let paid = parseFloat(data.Paid || data.PAID || data.paid) || 0;
+            
+            document.getElementById('inputDecided').value = decided;
+            document.getElementById('inputPaid').value = paid;
+
+            let due = decided - paid;
+            document.getElementById('inputDue').value = due >= 0 ? due : 0;
+
+            document.getElementById('loginCard').style.display = 'none';
+            document.getElementById('dashboardCard').style.display = 'block';
+        }
+
+        async function handleMenuClick(menuName) {
+            document.getElementById('dashboardCard').style.display = 'none';
+            
+            if (menuName === 'Student Info') {
+                document.getElementById('studentInfoCard').style.display = 'block';
+            } else if (menuName === 'Gallery') {
+                document.getElementById('mainContainer').classList.add('gallery-expanded');
+                await renderGalleryPhotos();
+                
+                const adminUploadBtn = document.getElementById('adminUploadNavBtn');
+                if (currentLoggedInMobile === AUTHORIZED_MOBILE) {
+                    adminUploadBtn.style.display = 'inline-block';
+                } else {
+                    adminUploadBtn.style.display = 'none';
+                }
+
+                document.getElementById('galleryViewCard').style.display = 'block';
+            } else if (menuName === 'Event') {
+                const eventForm = document.getElementById('eventForm');
+                if (currentLoggedInMobile === AUTHORIZED_MOBILE) {
+                    eventForm.style.display = 'block';
+                } else {
+                    eventForm.style.display = 'none';
+                }
+                await renderEventsList();
+                document.getElementById('eventCard').style.display = 'block';
+            } else {
+                alert(menuName + ' page coming soon!');
+                document.getElementById('dashboardCard').style.display = 'block';
+            }
+        }
+
+        function openGalleryUploadPage() {
+            document.getElementById('galleryViewCard').style.display = 'none';
+            document.getElementById('galleryUploadCard').style.display = 'block';
+        }
+
+        async function openGalleryViewFromUpload() {
+            document.getElementById('galleryUploadCard').style.display = 'none';
+            await renderGalleryPhotos();
+            if (currentLoggedInMobile === AUTHORIZED_MOBILE) {
+                document.getElementById('adminUploadNavBtn').style.display = 'inline-block';
+            }
+            document.getElementById('galleryViewCard').style.display = 'block';
+        }
+
+        // --- CLOUD SYNC FUNCTIONS (Google Sheets ద్వారా డేటా పొందడం/పంపడం) ---
+
+        async function getCloudEvents() {
+            try {
+                let response = await fetch(`${WEB_APP_URL}?action=getEvents`);
+                let data = await response.json();
+                return Array.isArray(data) ? data : [];
+            } catch (err) {
+                console.error("Error fetching events:", err);
+                return [];
+            }
+        }
+
+        async function saveCloudEventsToServer(events) {
+            try {
+                await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'saveEvents', events: events })
+                });
+            } catch (err) {
+                console.error("Error saving events:", err);
+            }
+        }
+
+        async function getCloudGallery() {
+            try {
+                let response = await fetch(`${WEB_APP_URL}?action=getGallery`);
+                let data = await response.json();
+                return Array.isArray(data) ? data : [];
+            } catch (err) {
+                console.error("Error fetching gallery:", err);
+                return [];
+            }
+        }
+
+        async function saveCloudGalleryToServer(gallery) {
+            try {
+                await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'saveGallery', gallery: gallery })
+                });
+            } catch (err) {
+                console.error("Error saving gallery:", err);
+            }
+        }
+
+        async function handleGalleryUpload() {
+            const title = document.getElementById('galleryTitle').value.trim();
+            const files = document.getElementById('galleryFiles').files;
+            const submitBtn = document.getElementById('gallerySubmitBtn');
+            
+            if (title && files.length > 0) {
+                submitBtn.innerText = "Uploading...";
+                submitBtn.classList.add('loading');
+                
+                try {
+                    let galleryData = await getCloudGallery();
+
+                    for (let i = 0; i < files.length; i++) {
+                        let file = files[i];
+                        let base64Data = await toBase64(file);
+                        
+                        let mediaItem = {
+                            id: 'media_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9),
+                            title: title,
+                            fileData: base64Data,
+                            fileType: file.type.startsWith('video') ? 'video' : 'image',
+                            date: new Date().toLocaleDateString('en-IN')
+                        };
+                        galleryData.unshift(mediaItem);
+                    }
+
+                    await saveCloudGalleryToServer(galleryData);
+
+                    alert(files.length + " file(s) uploaded successfully!");
+                    document.getElementById('galleryForm').reset();
+                    
+                    document.getElementById('galleryUploadCard').style.display = 'none';
+                    document.getElementById('mainContainer').classList.add('gallery-expanded');
+                    await renderGalleryPhotos();
+                    if (currentLoggedInMobile === AUTHORIZED_MOBILE) {
+                        document.getElementById('adminUploadNavBtn').style.display = 'inline-block';
+                    }
+                    document.getElementById('galleryViewCard').style.display = 'block';
+
+                } catch (err) {
+                    alert("Upload failed. File size might be too large.");
+                } finally {
+                    submitBtn.innerText = "Submit";
+                    submitBtn.classList.remove('loading');
+                }
+            } else {
+                alert("Please enter a Title Name and select at least one file.");
+            }
+        }
+
+        function toBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        async function handleEventSubmit() {
+            const eventName = document.getElementById('eventName').value.trim();
+            const eventDate = document.getElementById('eventDate').value.trim();
+            const eventDescription = document.getElementById('eventDescription').value.trim();
+
+            const dateRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(19|20)\d{2}$/;
+            if (!dateRegex.test(eventDate)) {
+                alert("దయచేసి సరైన తేదీని dd/mm/yyyy ఫార్మాట్‌లో ఇవ్వండి (ఉదా: 25/08/2026)");
+                return;
+            }
+
+            if (eventName && eventDate && eventDescription) {
+                let existingEvents = await getCloudEvents();
+                
+                let newEvent = {
+                    id: Date.now() + Math.random(),
+                    name: eventName,
+                    date: eventDate,
+                    description: eventDescription
+                };
+
+                existingEvents.unshift(newEvent);
+                await saveCloudEventsToServer(existingEvents);
+
+                alert("Event sent successfully!");
+                document.getElementById('eventForm').reset();
+                await renderEventsList();
+            } else {
+                alert("Please fill out all fields.");
+            }
+        }
+
+        async function renderEventsList() {
+            const container = document.getElementById('eventsListContainer');
+            container.innerHTML = `<div style="text-align: center; color: #6b7280; font-size: 13px; padding: 15px;">Loading events...</div>`;
+            
+            let events = await getCloudEvents();
+
+            if (events.length === 0) {
+                container.innerHTML = `<div style="text-align: center; color: #6b7280; font-size: 13px; padding: 15px;">No events available.</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            events.forEach(ev => {
+                let card = document.createElement('div');
+                card.className = "event-item-card";
+                
+                let checkboxHtml = `<input type="checkbox" class="event-checkbox" value="${ev.id}" style="width: 16px; height: 16px; cursor: pointer;">`;
+
+                card.innerHTML = `
+                    <div class="event-header-row">
+                        <div class="event-title-area">
+                            ${checkboxHtml}
+                            <h4>${ev.name}</h4>
+                        </div>
+                    </div>
+                    <span>Date: ${ev.date}</span>
+                    <p>${ev.description}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function deleteSelectedEventsItems() {
+            let checkboxes = document.querySelectorAll('.event-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert("దయచేసి డిలీట్ చేయడానికి కనీసం ఒక ఈవెంట్‌ను సెలెక్ట్ చేయండి.");
+                return;
+            }
+
+            if (!confirm(`సెలెక్ట్ చేసిన ${checkboxes.length} ఈవెంట్స్ డిలీట్ చేయబడతాయా?`)) {
+                return;
+            }
+
+            let idsToDelete = Array.from(checkboxes).map(cb => Number(cb.value));
+            let events = await getCloudEvents();
+            let updatedEvents = events.filter(ev => !idsToDelete.includes(Number(ev.id)));
+            
+            await saveCloudEventsToServer(updatedEvents);
+            alert("సెలెక్ట్ చేసిన ఈవెంట్స్ విజయవంతంగా డిలీట్ చేయబడ్డాయి!");
+            await renderEventsList();
+        }
+
+        async function renderGalleryPhotos() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = `<div class="no-photos-msg">Loading gallery...</div>`; 
+
+            let galleryData = await getCloudGallery();
+
+            if (galleryData.length === 0) {
+                container.innerHTML = `<div class="no-photos-msg">No photos or videos available in the gallery.</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            galleryData.forEach((item) => {
+                let div = document.createElement('div');
+                div.className = "gallery-item";
+                
+                let mediaElement = item.fileType === 'video' 
+                    ? `<video src="${item.fileData}" controls></video>` 
+                    : `<img src="${item.fileData}" alt="${item.title}">`;
+
+                let checkboxHtml = `<input type="checkbox" class="gallery-checkbox" value="${item.id}">`;
+
+                div.innerHTML = `
+                    ${checkboxHtml}
+                    <div class="gallery-item-header">
+                        <div class="gallery-title-wrapper">
+                            <span class="gallery-title-text" title="${item.title}">${item.title}</span>
+                        </div>
+                        <span class="gallery-date-text">${item.date}</span>
+                    </div>
+                    ${mediaElement}
+                    <div class="gallery-item-footer">
+                        <button type="button" class="small-btn small-download-btn" onclick="downloadSingleMedia('${item.id}')">Download</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function deleteSelectedGalleryItems() {
+            let checkboxes = document.querySelectorAll('.gallery-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert("దయచేసి డిలీట్ చేయడానికి కనీసం ఒక ఫోటో లేదా వీడియోను సెలెక్ట్ చేయండి.");
+                return;
+            }
+
+            if (!confirm(`సెలెక్ట్ చేసిన ${checkboxes.length} ఐటమ్స్ డిలీట్ చేయబడతాయా?`)) {
+                return;
+            }
+
+            let idsToDelete = Array.from(checkboxes).map(cb => cb.value);
+            let galleryData = await getCloudGallery();
+            let updatedGallery = galleryData.filter(p => !idsToDelete.includes(p.id));
+
+            await saveCloudGalleryToServer(updatedGallery);
+            alert("సెలెక్ట్ చేసిన ఫైల్స్ విజయవంతంగా డిలీట్ చేయబడ్డాయి!");
+            await renderGalleryPhotos();
+        }
+
+        async function downloadSingleMedia(mediaId) {
+            let galleryData = await getCloudGallery();
+            let item = galleryData.find(p => p.id === mediaId);
+            if (item) {
+                let a = document.createElement('a');
+                a.href = item.fileData;
+                let ext = item.fileType === 'video' ? 'mp4' : 'jpg';
+                a.download = `${item.title}.${ext}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+
+        function goToDashboard() {
+            document.getElementById('mainContainer').classList.remove('gallery-expanded');
+            document.getElementById('studentInfoCard').style.display = 'none';
+            document.getElementById('galleryUploadCard').style.display = 'none';
+            document.getElementById('galleryViewCard').style.display = 'none';
+            document.getElementById('eventCard').style.display = 'none';
+            document.getElementById('dashboardCard').style.display = 'block';
+        }
+
+        function handleLogout() {
+            currentLoggedInMobile = "";
+            document.getElementById('mainContainer').classList.remove('gallery-expanded');
+            
+            let loginFormEl = document.getElementById('loginForm');
+            if(loginFormEl) loginFormEl.reset();
+
+            let galleryFormEl = document.getElementById('galleryForm');
+            if(galleryFormEl) galleryFormEl.reset();
+
+            let eventFormEl = document.getElementById('eventForm');
+            if(eventFormEl) eventFormEl.reset();
+            
+            document.getElementById('dashboardCard').style.display = 'none';
+            document.getElementById('studentInfoCard').style.display = 'none';
+            document.getElementById('galleryUploadCard').style.display = 'none';
+            document.getElementById('galleryViewCard').style.display = 'none';
+            document.getElementById('eventCard').style.display = 'none';
+            document.getElementById('loginCard').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
